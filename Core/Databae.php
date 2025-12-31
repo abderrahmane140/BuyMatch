@@ -7,7 +7,7 @@ class Database {
 
     public static function getConnection () : PDO {
         if(self::$instanse == null){
-            $config = require __DIR__ . '/../config/database.php';
+            $config = require __DIR__ . '/../Config/database.php';
             $dsn = "mysql:host={$config['host']};dbname={$config['dbname']}";
 
             self::$instanse = new PDO(
