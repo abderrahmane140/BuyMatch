@@ -42,5 +42,14 @@ class Buyer extends User{
     }
 
 
+    public static function getBuyers() {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("SELECT * FROM users where role = 'buyer'");
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+
+
 
 }
