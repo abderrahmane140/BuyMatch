@@ -15,7 +15,6 @@ class AuthController {
 
     public function ShowLoginForm() {
         require_once __DIR__ . '/../Views/auth/login.php';
-
     }
 
     public function register() {

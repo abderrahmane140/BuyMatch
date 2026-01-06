@@ -12,7 +12,7 @@ class Router {
 
     public function post($uri, $action) {
         $this->routes['POST'][$uri] = $action;
-    }
+    }   
 
 
     public function dispatch() {

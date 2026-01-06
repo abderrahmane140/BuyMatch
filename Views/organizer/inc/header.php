@@ -23,7 +23,7 @@
 
       <!-- Sidebar Links -->
       <div class="space-y-2">
-        <a href="/CoachProV2/public/index.php?action=dashboard" 
+        <a href="/BuyMatch/organizer" 
            class="block px-4 py-2 rounded-md text-sm font-medium bg-indigo-100 text-indigo-800 hover:bg-indigo-200 transition">
           <i class="fas fa-tachometer-alt mr-2"></i> Dashboard
         </a>
