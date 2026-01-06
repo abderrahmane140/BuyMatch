@@ -2,6 +2,8 @@
 
 
 require_once __DIR__ . "/../Core/Databae.php";
+require_once __DIR__ . "/../Model/Matchs.php";
+require_once __DIR__ . "/../Model/User.php";
 
 
 class Organizer extends User {
@@ -23,23 +25,29 @@ class Organizer extends User {
 
 
 
-public function save(PDO $pdo) : bool{
+    public function save(PDO $pdo) : bool{
 
+            $pdo = Database::getConnection();
+            $stmt = $pdo->prepare("INSERT INTO users (name, email, password, role, phone, profile_photo) 
+            VALUES (:name, :email, :password, :role, :phone, :profile_photo)");
+
+
+            return $stmt->execute([
+                ':name'=> $this->name,
+                ':email'=> $this->email,
+                ':password'=> $this->password,
+                ':role' => $this->role,
+                ':phone'=> $this->phone,
+                ':profile_photo'=> $this->profile_photo,
+            ]);
+
+    }
+
+    public static function findMatchByOrganizer($organizer_id) {
         $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("INSERT INTO users (name, email, password, role, phone, profile_photo) 
-        VALUES (:name, :email, :password, :role, :phone, :profile_photo)");
-
-
-        return $stmt->execute([
-            ':name'=> $this->name,
-            ':email'=> $this->email,
-            ':password'=> $this->password,
-            ':role' => $this->role,
-            ':phone'=> $this->phone,
-            ':profile_photo'=> $this->profile_photo,
-        ]);
-
-}
-
+        $stmt = $pdo->prepare("SELECT * FROM matches WHERE organizer_id = :organizer_id");
+        $stmt->execute([':organizer_id' => $organizer_id]);
+        return $stmt->fetchAll();
+    }
 
 }
