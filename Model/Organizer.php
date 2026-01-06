@@ -50,4 +50,13 @@ class Organizer extends User {
         return $stmt->fetchAll();
     }
 
+    public static function getAllOrganizer() {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("SELECT * FROM users WHERE role = 'organizer'");
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+
+
 }
