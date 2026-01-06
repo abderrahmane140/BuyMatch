@@ -68,6 +68,24 @@ class Matchs {
     }
 
 
+    public static function getAll(){
+
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("SELECT * FROM matches");
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+
+    public static function updateStatus(string $status, int $matchId) : bool {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("UPDATE matches SET status = :status WHERE id = :matchId");
+        return $stmt->execute([
+            ':status' => $status,
+            ':matchId' => $matchId
+        ]);
+
+    }
 
 }
 
