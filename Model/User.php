@@ -56,10 +56,17 @@ abstract class User {
         return $stmt->fetch();
     }
 
-    public function findById($id) {
+    public static function findById($id) {
         $pdo = Database::getConnection();
         $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
         $stmt->execute([$id]);
         return $stmt->fetch();
+    }
+
+
+    public static function activete(int $is_active,int $user_id) : bool{
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("UPDATE users SET is_active = :is_active WHERE id = :user_id");
+        return $stmt->execute([':is_active' => $is_active, ':user_id'=> $user_id]);
     }
 }
