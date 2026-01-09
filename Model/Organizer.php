@@ -45,7 +45,16 @@ class Organizer extends User {
 
     public static function findMatchByOrganizer($organizer_id) {
         $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("SELECT * FROM matches WHERE organizer_id = :organizer_id");
+        $stmt = $pdo->prepare("
+            SELECT m.*, 
+                GROUP_CONCAT(c.name ORDER BY c.id SEPARATOR '|') as category_names,
+                GROUP_CONCAT(c.price ORDER BY c.id SEPARATOR '|') as category_prices
+            FROM matches m 
+            LEFT JOIN categories c ON m.id = c.match_id 
+            WHERE m.organizer_id = :organizer_id 
+            GROUP BY m.id
+            ORDER BY m.match_date DESC
+        "); 
         $stmt->execute([':organizer_id' => $organizer_id]);
         return $stmt->fetchAll();
     }
