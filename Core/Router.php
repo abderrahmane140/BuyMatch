@@ -1,6 +1,5 @@
 <?php
 
-
 class Router {
 
     private array $routes = [];
@@ -9,36 +8,45 @@ class Router {
         $this->routes['GET'][$uri] = $action;
     }
 
-
     public function post($uri, $action) {
         $this->routes['POST'][$uri] = $action;
-    }   
-
+    }
 
     public function dispatch() {
 
-
+        //  Get URL path
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-        $uri = str_replace('/BuyMatch','',$uri);
+        $uri = str_replace('/BuyMatch', '', $uri);
 
-
-
+        // Get request method
         $method = $_SERVER['REQUEST_METHOD'];
 
-        if(!isset($this->routes[$method][$uri])){
-            http_response_code(404);
-            echo "404 Not Found";
-            return;
+        // Loop through routes of this method
+        foreach ($this->routes[$method] ?? [] as $route => $action) {
+
+            // Convert {param} to regex
+            $pattern = preg_replace('#\{[^/]+\}#', '([^/]+)', $route);
+            $pattern = "#^{$pattern}$#";
+
+            //  Check if URL matches route
+            if (preg_match($pattern, $uri, $matches)) {
+
+                //  Remove full match, keep params only
+                array_shift($matches);
+
+                // Load controller & method
+                [$controller, $methodName] = explode('@', $action);
+                require_once __DIR__ . "/../Controllers/$controller.php";
+
+                // Call method with params
+                $controllerInstance = new $controller;
+                $controllerInstance->$methodName(...$matches);
+                return;
+            }
         }
 
-        [$controller, $methodName]= explode('@', $this->routes[$method][$uri]);
-
-        require_once __DIR__ . "/../Controllers/$controller.php";
-
-        $controllerInstance = new $controller;
-        $controllerInstance->$methodName();
+        //  No route matched
+        http_response_code(404);
+        echo "404 Not Found";
     }
-
-
-
 }
