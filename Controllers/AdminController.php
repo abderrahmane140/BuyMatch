@@ -32,7 +32,7 @@ class AdminController{
 
     public function matches() {
         
-        $matches = Matchs::getAll();
+        $matches = Matchs::getMatchesAdim();
 
 
         require_once __DIR__ . "/../Views/admin/matches.php";
