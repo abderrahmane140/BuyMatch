@@ -10,6 +10,8 @@ $router->get('/register', 'AuthController@ShowRegisterForm');
 $router->get('/login', 'AuthController@ShowLoginForm');
 $router->post('/login', 'AuthController@login');
 $router->post('/register', 'AuthController@register');
+$router->post('/logout', 'AuthController@logout');
+
 
 //organizer
 $router->get('/organizer', 'OrganizerController@orgDashboard');
@@ -40,7 +42,11 @@ $router->get('/', 'HomeController@home');
 $router->get('/matches', 'HomeController@matches');
 $router->get('/matches/{id}', 'HomeController@show');
 
+// Show buy ticket page
+$router->get('/tickets/buy/{id}', 'TicketController@create');
 
+// Process ticket purchase
+$router->post('/tickets/store', 'TicketController@store');  
 
 
 
