@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . "/../Model/Matchs.php";
+require_once __DIR__ . '/../Core/Middleware.php';
 
 class HomeController {
     public function home() {
@@ -17,6 +18,8 @@ class HomeController {
 
     //detail page 
     public function show(int $id) {
+
+        Middleware::auth();
 
         $match = Matchs::getMatch($id);
 
