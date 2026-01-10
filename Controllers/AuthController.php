@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . "/../Model/Buyer.php";
 require_once __DIR__ . "/../Model/Organizer.php";
+require_once __DIR__ . '/../Core/Middleware.php';
+
 
 
 class AuthController {
@@ -9,11 +11,16 @@ class AuthController {
 
 
     public function ShowRegisterForm() {
+
+        Middleware::guest();
         require_once __DIR__ . '/../Views/auth/register.php';
     }
 
 
     public function ShowLoginForm() {
+
+        Middleware::guest();
+
         require_once __DIR__ . '/../Views/auth/login.php';
     }
 
@@ -120,10 +127,30 @@ class AuthController {
         
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['role'] = $user['role'];
-        
-        // var_dump($_SESSION);
+        $_SESSION['email'] = $user['email'];
 
-        header("Location: /BuyMatch/dashboard");
+
+
+
+
+
+        switch ($user['role']) {
+                case 'admin':
+                    header("Location: /BuyMatch/admin");
+                    break;
+
+                case 'organizer':
+                    header("Location: /BuyMatch/organizer");
+                    break;
+
+                case 'buyer':
+                    header("Location: /BuyMatch/");
+                    break;
+
+                default:
+                    session_destroy();
+                    die('Invalid role');
+        }
         exit();
 
     }
@@ -133,7 +160,7 @@ class AuthController {
         session_start();
         session_destroy();
 
-        //rodiraction 
+        header("Location: /BuyMatch/login");
         exit();
     }
 
