@@ -3,16 +3,24 @@
 require_once __DIR__ . "/../Model/Organizer.php";
 require_once __DIR__ . "/../Model/Buyer.php";
 require_once __DIR__ . "/../Model/Matchs.php";
+require_once __DIR__ . "/../Core/Middleware.php";
+
 
 
 
 class AdminController{
 
     public function dashboard() {
+
+        Middleware::allow('admin');
+
         require_once __DIR__ . "/../Views/admin/index.php";
     }
 
     public function organizers() {
+
+        Middleware::allow('admin');
+
 
         $organizers = Organizer::getAllOrganizer();
 
@@ -21,6 +29,9 @@ class AdminController{
     }
 
     public function users() {
+
+        Middleware::allow('admin');
+
 
         $users = Buyer::getBuyers();
 
@@ -31,6 +42,9 @@ class AdminController{
 
 
     public function matches() {
+
+        Middleware::allow('admin');
+
         
         $matches = Matchs::getMatchesAdim();
 
@@ -40,6 +54,11 @@ class AdminController{
     }
 
     public function Activete() {
+
+        Middleware::allow('admin');
+
+
+
         $user_id = (int) $_POST['organizer_id'];
 
         if ($user_id <= 0) {
@@ -63,6 +82,9 @@ class AdminController{
     }
 
     public function ActiveteUser() {
+
+        Middleware::allow('admin');
+
         $user_id =  (int) $_POST['user_id'];
 
         if ($user_id  <= 0) {
@@ -88,6 +110,9 @@ class AdminController{
     }
 
     public function matcheUpdate() {
+
+        Middleware::allow('admin');
+
         $matchId = (int) $_POST['match_id'];
         $status =(string) $_POST['status'];
 
