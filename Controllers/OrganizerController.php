@@ -2,6 +2,7 @@
 require_once __DIR__ . "/../Model/Organizer.php";
 require_once __DIR__ . "/../Model/Matchs.php";
 require_once __DIR__ . "/../Model/Categorie.php";
+require_once __DIR__ . '/../Core/Middleware.php';
 
 
 
@@ -9,10 +10,15 @@ class OrganizerController {
 
 
     public function orgDashboard(){
+
+        Middleware::allow('organizer');
+
         require_once __DIR__ . "/../Views/organizer/index.php";
     }
 
     public function matches(){
+
+        Middleware::allow('organizer');
         $matchs = Organizer::findMatchByOrganizer(3);
 
         // var_dump($matchs);
@@ -21,6 +27,8 @@ class OrganizerController {
     }
 
    public function create() {
+
+    Middleware::allow('organizer');
 
     session_start();
 
@@ -98,6 +106,9 @@ class OrganizerController {
 
 
     public function update() {
+
+        Middleware::allow('organizer');
+
         session_start();
         $errors = [];
 
@@ -109,7 +120,7 @@ class OrganizerController {
         $team2_name   = trim($_POST['team2_name']);
         $duration     = (int)($_POST['duration'] ?? 90);
         $total_seats  = (int)($_POST['total_seats'] ?? 0);
-        $organizer_id = 3; //  $_SESSION['user_id']
+        $organizer_id =$_SESSION['user_id']; 
 
 
         
@@ -206,6 +217,9 @@ class OrganizerController {
 
 public function delete()
 {
+
+    Middleware::allow('organizer');
+    
     session_start();
     $matchId = (int) ($_POST['matchId'] ?? 0);
 
