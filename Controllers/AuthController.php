@@ -119,6 +119,11 @@ class AuthController {
                 $errors[] = 'Invalid credentials!';
         }
         
+           
+        if ($user && !$user['is_active']) {
+            $errors[] = 'Your account is pending admin approval. Please wait.';
+        }
+        
         if(!empty($errors)){
             $_SESSION['errors'] = $errors;
             header("Location: /BuyMatch/login");
