@@ -36,10 +36,14 @@
 
     <!-- Sign Out at the bottom -->
     <div class="mt-auto px-4 py-6 border-t border-gray-200">
-      <a href="logout.php" 
-         class="block px-4 py-2 rounded-md text-sm font-medium text-red-600 hover:bg-red-100 hover:text-red-700 transition">
-        <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
-      </a>
+      <form action="/BuyMatch/logout" method="POST">
+        <button 
+        type="submit" 
+        class="block px-4 py-2 rounded-md text-sm font-medium text-red-600 hover:bg-red-100 hover:text-red-700 transition">
+        Sign Out
+      </button>
+
+      </form>
     </div>
   </div>
 
