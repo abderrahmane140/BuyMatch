@@ -1,158 +1,154 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-  <title>Register</title>
-</head>
+<?php include __DIR__ . "/../client/inc/header.php" ?>
 
-<body class="min-h-screen flex items-center justify-center bg-gray-100">
-
-  <div class="w-full max-w-sm bg-white p-8 rounded-lg shadow-md">
+<div class="flex justify-center items-center min-h-screen bg-gradient-to-br from-blue-50 to-white py-8 px-4">
+  <div class="w-full max-w-md bg-white p-8 rounded-lg shadow-lg border border-blue-100">
     <?php
     session_start();
     if(!empty($_SESSION['errors'])) :
     ?>
-    <div class="mb-4 rounded-md bg-red-100 border border-red-400 p-3 text-sm text-red-700">
-      <ul class="list-disc pl-5">
+    <!-- improved error message styling with blue accent -->
+    <div class="mb-6 rounded-lg bg-red-50 border border-red-200 p-4 text-sm text-red-700">
+      <div class="font-semibold mb-2">Please fix the following errors:</div>
+      <ul class="list-disc pl-5 space-y-1">
         <?php foreach ($_SESSION['errors'] as $error): ?>
           <li><?= htmlspecialchars($error) ?></li>
         <?php endforeach; ?>
       </ul>
     </div>
     <?php unset($_SESSION['errors']); endif;?>
-    <h2 class="text-center text-2xl font-bold mb-8 text-gray-800">
-      Create an account
-    </h2>
+    
+    <!-- enhanced heading with better typography -->
+    <div class="mb-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-2">
+        Create Account
+      </h2>
+      <p class="text-sm text-gray-600">Join us to book your tickets</p>
+    </div>
 
-    <form class="mt-5" action="BuyMatch/register" method="POST" class="space-y-6" enctype="multipart/form-data">
+    <form class="space-y-5" action="BuyMatch/register" method="POST" enctype="multipart/form-data">
 
       <!-- name -->
-      <div class="mb-1">
-        <label for="name" class="block text-sm font-medium text-gray-700">
-          Name
+      <div>
+        <label for="name" class="block text-sm font-semibold text-gray-800 mb-2">
+          Full Name
         </label>
-        <div class="mt-2">
-          <input
-            id="name"
-            type="text"
-            name="name"
-            required
-            maxlength="50"
-            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm
-                   focus:border-gray-500 focus:ring-1 focus:ring-gray-500"
-          />
-        </div>
+        <input
+          id="name"
+          type="text"
+          name="name"
+          required
+          maxlength="50"
+          placeholder="bsar abderrahmane"
+          class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm
+                 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors"
+        />
       </div>
 
       <!-- Email -->
-      <div class="mb-1">
-        <label for="email" class="block text-sm font-medium text-gray-700">
-          Email address
+      <div>
+        <label for="email" class="block text-sm font-semibold text-gray-800 mb-2">
+          Email Address
         </label>
-        <div class="mt-2">
-          <input
-            id="email"
-            type="email"
-            name="email"
-            required
-            maxlength="60"
-            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm
-                   focus:border-gray-500 focus:ring-1 focus:ring-gray-500"
-          />
-        </div>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          required
+          maxlength="60"
+          placeholder="you@example.com"
+          class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm
+                 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors"
+        />
       </div>
 
-    <div class="mb-1">
-        <label for="phone" class="block text-sm font-medium text-gray-700">
-          Phone
+      <!-- Phone -->
+      <div>
+        <label for="phone" class="block text-sm font-semibold text-gray-800 mb-2">
+          Phone Number
         </label>
-        <div class="mt-2">
-          <input
-            id="phone"
-            type="text"
-            name="phone"
-            required
-            maxlength="60"
-            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm
-                   focus:border-gray-500 focus:ring-1 focus:ring-gray-500"
-          />
-        </div>
+        <input
+          id="phone"
+          type="text"
+          name="phone"
+          required
+          maxlength="60"
+          placeholder="+212 673 2172 03"
+          class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm
+                 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors"
+        />
       </div>
 
       <!-- Password -->
-      <div class="mb-1">
-        <label for="password" class="block text-sm font-medium text-gray-700">
+      <div>
+        <label for="password" class="block text-sm font-semibold text-gray-800 mb-2">
           Password
         </label>
-        <div class="mt-2">
-          <input
-            id="password"
-            type="password"
-            name="password"
-            required
-            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm
-                   focus:border-gray-500 focus:ring-1 focus:ring-gray-500"
-          />
-        </div>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          required
+          placeholder="••••••••"
+          class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm
+                 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors"
+        />
       </div>
 
       <!-- Role -->
-      <div class="mb-1">
-        <label for="role" class="block text-sm font-medium text-gray-700">
-          Role
+      <div>
+        <label for="role" class="block text-sm font-semibold text-gray-800 mb-2">
+          Account Type
         </label>
-        <div class="mt-2">
-          <select
-            id="role"
-            name="role"
-            required
-            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm
-                   focus:border-gray-500 focus:ring-1 focus:ring-gray-500"
-          >
-            <option value="">Select role</option>
-            <option value="buyer">buyer</option>
-            <option value="organizer">organizer</option>
-          </select>
-        </div>
+        <select
+          id="role"
+          name="role"
+          required
+          class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm
+                 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors bg-white"
+        >
+          <option value="">Select your role</option>
+          <option value="buyer">Ticket Buyer</option>
+          <option value="organizer">Event Organizer</option>
+        </select>
       </div>
 
       <!-- photo -->
-
-      <div class="mb-1">
-        <label for="photo" class="block text-sm font-medium text-gray-700">
-          Image
+      <div>
+        <label for="photo" class="block text-sm font-semibold text-gray-800 mb-2">
+          Profile Photo
         </label>
-        <div class="mt-2">
-          <input
-            id="photo"
-            type="file"
-            name="photo"
-            required
-            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm
-                   focus:border-gray-500 focus:ring-1 focus:ring-gray-500"
-          />
-        </div>
+        <input
+          id="photo"
+          type="file"
+          name="photo"
+          required
+          class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm
+                 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100"
+        />
       </div>
 
       <!-- Submit -->
-      <div class="mb-1">
-        <button
-          type="submit"
-          name="register"
-          class="flex w-full justify-center rounded-md bg-indigo-500 px-3 py-2
-                 text-sm font-semibold text-white hover:bg-indigo-400
-                 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        >
-          Register
-        </button>
-      </div>
+      <button
+        type="submit"
+        name="register"
+        class="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white
+               hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+               transition-colors mt-6 shadow-sm"
+      >
+        Create Account
+      </button>
     </form>
-    <div class="mt-3 text-center text-gray-600 hover:text-gray-400">
-      <a class="" href="">Alreay have acount</a>
+
+    <!-- improved login link styling -->
+    <div class="mt-6 text-center">
+      <p class="text-sm text-gray-600">
+        Already have an account?
+        <a href="/BuyMatch/login" class="font-semibold text-blue-600 hover:text-blue-700 transition-colors">
+          Sign in
+        </a>
+      </p>
     </div>
   </div>
+</div>
 
-</body>
-</html>
+<?php include __DIR__ . "/../client/inc/footer.php" ?>
